@@ -1,0 +1,24 @@
+Export: SmartBox_Pram_V2.0
+
+Das Hintergrundbild ist in hintergrund.h im Programmspeicher eingebettet.
+Ein normaler Programm-Upload überträgt den Code UND das Bild zusammen.
+Ein zusätzlicher Dateisystem-Upload oder LittleFS-Uploader ist nicht erforderlich.
+
+PlatformIO (VS Code):
+1. Das ZIP entpacken und den Ordner SmartBox_Pram_V2.0 mit platformio.ini öffnen.
+2. NodeMCU ESP8266 anschließen und PlatformIO: Upload ausführen.
+
+Arduino IDE:
+1. Arduino_Export/SmartBox_Pram_V2.0/SmartBox_Pram_V2.0.ino öffnen.
+   hintergrund.h muss im selben Sketch-Ordner bleiben.
+2. ESP8266-Boardpaket installieren und NodeMCU 1.0 (ESP-12E Module) auswählen.
+3. Den passenden Port auswählen und den Sketch normal hochladen.
+
+Danach mit dem WLAN "My SmartBox" verbinden und http://192.168.4.1 öffnen.
+
+Die JPEG-Originaldatei liegt zusätzlich im data-Ordner. Bei einem Bildwechsel
+muss auch das Byte-Array in hintergrund.h neu erzeugt werden; nur das JPEG
+im data-Ordner zu ersetzen ändert das eingebettete Bild nicht.
+
+Lokale Build-Dateien (.pio) und rechnerabhängige VS-Code-Konfigurationen
+sind nicht enthalten. PlatformIO lädt die benötigte Plattform beim ersten Build.
